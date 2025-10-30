@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyDay Web Clone</title>
+    <link rel="stylesheet" href="code game.css">
+    <script src="code game.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">MyDay Web</div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" id="menu-myday" onclick="showSection('myday', this)">
+                    <i class="fas fa-home"></i>
+                    <span>My Day</span>
+                </a>
+                <a href="#" class="nav-item" id="menu-important" onclick="showSection('important', this)">
+                    <i class="far fa-star"></i>
+                    <span>Important</span>
+                </a>
+                <a href="#" class="nav-item" id="menu-planned" onclick="showSection('planned', this)">
+                    <i class="far fa-calendar-alt"></i>
+                    <span>Planned</span>
+                </a>
+                <a href="#" class="nav-item" id="menu-alltasks" onclick="showSection('alltasks', this)">
+                    <i class="fas fa-check-square"></i>
+                    <span>All Tasks</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            
+            <section id="myday-content" class="content-section">
+                <header class="main-header">
+                    <div class="header-title">
+                        <i class="fas fa-sun"></i>
+                        <h1>My Day</h1>
+                        <p class="date-subtitle">Tuesday, October 7</p>
+                    </div>
+                    <button class="add-task-btn" onclick="openModal()">
+                        <i class="fas fa-plus"></i> Add Task
+                    </button>
+                </header>
+
+                <div class="progress-bar-container">
+                    Today's Progress
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 0%;"></div>
+                    </div>
+                    <span>0 of 2 completed</span>
+                </div>
+
+                <div class="tasks-list">
+                    <div class="task-item">
+                        <input type="checkbox">
+                        <div class="task-details">
+                            <div class="task-title">Client meeting preparation</div>
+                            <div class="task-meta">Work <span class="due-date-today">Today</span></div>
+                        </div>
+                        <i class="far fa-star star-icon starred"></i>
+                    </div>
+                    <div class="task-item">
+                        <input type="checkbox">
+                        <div class="task-details">
+                            <div class="task-title">Front End Campus</div>
+                            <div class="task-meta">Work <span class="due-date-today">Today</span></div>
+                        </div>
+                        <i class="far fa-star star-icon"></i>
+                    </div>
+                </div>
+            </section>
+
+            <section id="important-content" class="content-section hidden">
+                <header class="main-header">
+                    <div class="header-title">
+                        <i class="far fa-star"></i>
+                        <h1>Important</h1>
+                        <p class="date-subtitle">5 tasks starred</p>
+                    </div>
+                    <button class="add-task-btn" onclick="openModal()">
+                        <i class="fas fa-plus"></i> Add Task
+                    </button>
+                </header>
+
+                <div class="progress-bar-container">
+                    Progress
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 0%;"></div>
+                    </div>
+                    <span>0 of 5 completed</span>
+                </div>
+
+                <div class="tasks-list">
+                    <div class="task-item">
+                        <input type="checkbox">
+                        <div class="task-details">
+                            <div class="task-title">Design new landing page</div>
+                            <div class="task-meta">Work <span class="due-date">Oct 6</span></div>
+                        </div>
+                        <i class="fas fa-star star-icon starred"></i>
+                    </div>
+                     <div class="task-item">
+                        <input type="checkbox">
+                        <div class="task-details">
+                            <div class="task-title">Fix critical bug in production</div>
+                            <div class="task-meta">Work <span class="due-date">Oct 6</span></div>
+                        </div>
+                        <i class="fas fa-star star-icon starred"></i>
+                    </div>
+                     <div class="task-item">
+                        <input type="checkbox">
+                        <div class="task-details">
+                            <div class="task-title">Buy groceries</div>
+                            <div class="task-meta">Personal <span class="due-date">Oct 6</span></div>
+                        </div>
+                        <i class="fas fa-star star-icon starred"></i>
+                    </div>
+                    <div class="task-item">
+                        <input type="checkbox">
+                        <div class="task-details">
+                            <div class="task-title">Client meeting preparation</div>
+                            <div class="task-meta">Work <span class="due-date-today">Today</span></div>
+                        </div>
+                        <i class="fas fa-star star-icon starred"></i>
+                    </div>
+                    <div class="task-item">
+                        <input type="checkbox">
+                        <div class="task-details">
+                            <div class="task-title">Plan weekend trip</div>
+                            <div class="task-meta">Personal <span class="due-date">Oct 10</span></div>
+                        </div>
+                        <i class="fas fa-star star-icon starred"></i>
+                    </div>
+                </div>
+            </section>
+
+            <section id="planned-content" class="content-section hidden">
+                <header class="main-header">
+                    <div class="header-title">
+                        <i class="far fa-calendar-alt"></i>
+                        <h1>Planned</h1>
+                        <p class="date-subtitle">9 tasks scheduled</p>
+                    </div>
+                    <button class="add-task-btn" onclick="openModal()">
+                        <i class="fas fa-plus"></i> Add Task
+                    </button>
+                </header>
+
+                <div class="tasks-list">
+                    <div class="task-group">
+                        <h2>Overdue <span class="task-count">3</span></h2>
+                        <div class="task-item">
+                            <input type="checkbox">
+                            <div class="task-details">
+                                <div class="task-title">Design new landing page</div>
+                                <div class="task-meta">Work <span class="due-date">Oct 6</span></div>
+                            </div>
+                            <i class="fas fa-star star-icon starred"></i>
+                        </div>
+                        <div class="task-item">
+                            <input type="checkbox">
+                            <div class="task-details">
+                                <div class="task-title">Fix critical bug in production</div>
+                                <div class="task-meta">Work <span class="due-date">Oct 6</span></div>
+                            </div>
+                            <i class="fas fa-star star-icon starred"></i>
+                        </div>
+                        <div class="task-item">
+                            <input type="checkbox">
+                            <div class="task-details">
+                                <div class="task-title">Buy groceries</div>
+                                <div class="task-meta">Personal <span class="due-date">Oct 6</span></div>
+                            </div>
+                            <i class="fas fa-star star-icon starred"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="task-group">
+                        <h2>Today <span class="task-count">2</span></h2>
+                         <div class="task-item">
+                            <input type="checkbox">
+                            <div class="task-details">
+                                <div class="task-title">Client meeting preparation</div>
+                                <div class="task-meta">Work <span class="due-date-today">Today</span></div>
+                            </div>
+                            <i class="fas fa-star star-icon starred"></i>
+                        </div>
+                         <div class="task-item">
+                            <input type="checkbox">
+                            <div class="task-details">
+                                <div class="task-title">Front End Campus</div>
+                                <div class="task-meta">Work <span class="due-date-today">Today</span></div>
+                            </div>
+                            <i class="far fa-star star-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="task-group">
+                        <h2>Tomorrow <span class="task-count">1</span></h2>
+                         <div class="task-item">
+                            <input type="checkbox">
+                            <div class="task-details">
+                                <div class="task-title">Review pull requests</div>
+                                <div class="task-meta">Work <span class="due-date">Oct 8</span></div>
+                            </div>
+                            <i class="far fa-star star-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="task-group">
+                        <h2>This Week <span class="task-count">3</span></h2>
+                         <div class="task-item">
+                            <input type="checkbox">
+                            <div class="task-details">
+                                <div class="task-title">Update documentation</div>
+                                <div class="task-meta">Work <span class="due-date">Oct 12</span></div>
+                            </div>
+                            <i class="far fa-star star-icon"></i>
+                        </div>
+                         <div class="task-item">
+                            <input type="checkbox">
+                            <div class="task-details">
+                                <div class="task-title">Schedule dentist appointment</div>
+                                <div class="task-meta">Personal <span class="due-date">Oct 9</span></div>
+                            </div>
+                            <i class="far fa-star star-icon"></i>
+                        </div>
+                         <div class="task-item">
+                            <input type="checkbox">
+                            <div class="task-details">
+                                <div class="task-title">Plan weekend trip</div>
+                                <div class="task-meta">Personal <span class="due-date">Oct 10</span></div>
+                            </div>
+                            <i class="far fa-star star-icon starred"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="alltasks-content" class="content-section hidden">
+                <header class="main-header">
+                    <div class="header-title">
+                        <i class="fas fa-check-square"></i>
+                        <h1>All Tasks</h1>
+                        <p class="date-subtitle">11 total • 2 completed</p>
+                    </div>
+                    <button class="add-task-btn" onclick="openModal()">
+                        <i class="fas fa-plus"></i> Add Task
+                    </button>
+                </header>
+
+                <div class="task-tabs">
+                    <span class="tab-item active" onclick="filterTasks('all', this)">All <span class="task-count">11 total</span></span>
+                    <span class="tab-item" onclick="filterTasks('work', this)">Work <span class="task-count">8</span></span>
+                    <span class="tab-item" onclick="filterTasks('personal', this)">Personal <span class="task-count">3</span></span>
+                </div>
+
+                <div class="tasks-list" id="all-tasks-list">
+                    <div class="task-group work-group">
+                        <h2>Work <span class="task-count">8</span></h2>
+                        <div class="task-item work-task">
+                            <input type="checkbox">
+                            <div class="task-details">
+                                <div class="task-title">Design new landing page</div>
+                                <div class="task-meta">Work <span class="due-date">Oct 6</span></div>
+                            </div>
+                            <i class="fas fa-star star-icon starred"></i>
+                        </div>
+                        <div class="task-item work-task">
+                            <input type="checkbox">
+                            <div class="task-details">
+                                <div class="task-title">Review pull requests</div>
+                                <div class="task-meta">Work <span class="due-date">Oct 8</span></div>
+                            </div>
+                            <i class="far fa-star star-icon"></i>
+                        </div>
+                        <div class="task-item work-task">
+                            <input type="checkbox">
+                            <div class="task-details">
+                                <div class="task-title">Update documentation</div>
+                                <div class="task-meta">Work <span class="due-date">Oct 12</span></div>
+                            </div>
+                            <i class="far fa-star star-icon"></i>
+                        </div>
+                        <div class="task-item work-task">
+                            <input type="checkbox">
+                            <div class="task-details">
+                                <div class="task-title">Fix critical bug in production</div>
+                                <div class="task-meta">Work <span class="due-date">Oct 6</span></div>
+                            </div>
+                            <i class="fas fa-star star-icon starred"></i>
+                        </div>
+                        <div class="task-item work-task">
+                            <input type="checkbox">
+                            <div class="task-details">
+                                <div class="task-title">Setup CI/CD pipeline</div>
+                                <div class="task-meta">Work <span class="due-date">Oct 5</span></div>
+                            </div>
+                            <i class="far fa-star star-icon"></i>
+                        </div>
+                        <div class="task-item work-task">
+                            <input type="checkbox">
+                            <div class="task-details">
+                                <div class="task-title">Client meeting preparation</div>
+                                <div class="task-meta">Work <span class="due-date-today">Today</span></div>
+                            </div>
+                            <i class="fas fa-star star-icon starred"></i>
+                        </div>
+                        <div class="task-item completed work-task">
+                            <input type="checkbox" checked>
+                            <div class="task-details">
+                                <div class="task-title">Read-monthly-reports</div>
+                                <div class="task-meta">Work <span class="due-date">Oct 6</span></div>
+                            </div>
+                            <i class="far fa-star star-icon"></i>
+                        </div>
+                        <div class="task-item work-task">
+                            <input type="checkbox">
+                            <div class="task-details">
+                                <div class="task-title">Front End Campus</div>
+                                <div class="task-meta">Work <span class="due-date-today">Today</span></div>
+                            </div>
+                            <i class="far fa-star star-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="task-group personal-group">
+                        <h2>Personal <span class="task-count">3</span></h2>
+                        <div class="task-item personal-task">
+                            <input type="checkbox">
+                            <div class="task-details">
+                                <div class="task-title">Buy groceries</div>
+                                <div class="task-meta">Personal <span class="due-date">Oct 6</span></div>
+                            </div>
+                            <i class="fas fa-star star-icon starred"></i>
+                        </div>
+                        <div class="task-item personal-task">
+                            <input type="checkbox">
+                            <div class="task-details">
+                                <div class="task-title">Schedule dentist appointment</div>
+                                <div class="task-meta">Personal <span class="due-date">Oct 9</span></div>
+                            </div>
+                            <i class="far fa-star star-icon"></i>
+                        </div>
+                        <div class="task-item personal-task">
+                            <input type="checkbox">
+                            <div class="task-details">
+                                <div class="task-title">Plan weekend trip</div>
+                                <div class="task-meta">Personal <span class="due-date">Oct 10</span></div>
+                            </div>
+                            <i class="far fa-star star-icon starred"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="addTaskModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="modal-header">Add New Task</div>
+            <p>Create a new task with details like priority, tags, and due date</p>
+            
+            <label for="taskTitle">Title *</label>
+            <input type="text" id="taskTitle" placeholder="What do you want to do?">
+            
+            <label for="taskDescription">Description</label>
+            <textarea id="taskDescription" placeholder="Add more details..."></textarea>
+            
+            <label for="dueDate">Due Date</label>
+            <input type="text" id="dueDate" placeholder="mm/dd/yyyy">
+            
+            <label>Priority</label>
+            <div class="priority-options">
+                <span class="priority-item">Low</span>
+                <span class="priority-item active-priority">Medium</span>
+                <span class="priority-item">High</span>
+            </div>
+            
+            <button class="add-task-submit">Add Task</button>
+            <button class="cancel-btn" onclick="closeModal()">Cancel</button>
+        </div>
+    </div>
+</body>
+</html>

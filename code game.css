@@ -1,0 +1,357 @@
+
+:root {
+    --primary-color: #18241e;
+    --secondary-color: #f7f7f7; 
+    --light-grey: #e9ecef;
+    --dark-grey: #495057;
+    --text-color: #343a40;
+    --active-bg: #e6f3ee; 
+    --star-color: #fdd835; 
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    direction: ltr;
+    text-align: left;
+    background-color: #ffffff;
+    color: var(--text-color);
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--secondary-color);
+    padding: 20px 0;
+    border-right: 1px solid var(--light-grey);
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--dark-grey);
+    padding: 0 20px 30px;
+}
+
+.nav-menu .nav-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    margin: 5px 0;
+    text-decoration: none;
+    color: var(--dark-grey);
+    transition: background-color 0.2s;
+    border-radius: 10px 0 0 10px; 
+}
+
+.nav-menu .nav-item i {
+    font-size: 1.1rem;
+    width: 30px;
+    text-align: center;
+    color: var(--primary-color);
+    margin-right: 10px;
+}
+
+.nav-menu .nav-item:hover {
+    background-color: var(--light-grey);
+}
+
+.nav-menu .nav-item.active {
+    background-color: var(--active-bg);
+    font-weight: bold;
+    color: var(--primary-color);
+    border-left: 3px solid var(--primary-color);
+}
+.main-content {
+    flex-grow: 1;
+    padding: 30px 40px;
+}
+
+.content-section {
+    transition: opacity 0.3s;
+    width: 100%;
+}
+
+.hidden {
+    display: none;
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.header-title {
+    display: flex;
+    align-items: center;
+}
+
+.header-title i {
+    font-size: 1.5rem;
+    color: var(--dark-grey);
+    margin-right: 10px;
+}
+
+.header-title h1 {
+    font-size: 1.8rem;
+    font-weight: 500;
+}
+
+.date-subtitle {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-left: 10px;
+    font-weight: normal;
+}
+
+.add-task-btn {
+    background-color: rgb(59, 209, 59);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+}
+
+.add-task-btn i {
+    margin-right: 8px;
+}
+.progress-bar-container {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+}
+.progress-bar-container span {
+    margin-left: 15px;
+}
+.progress-bar {
+    flex-grow: 1;
+    height: 6px;
+    background-color: var(--light-grey);
+    border-radius: 3px;
+    margin: 0 10px;
+    overflow: hidden;
+}
+.progress {
+    height: 100%;
+    background-color: var(--primary-color);
+    transition: width 0.5s;
+}
+.task-tabs {
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--light-grey);
+    display: flex;
+    padding-bottom: 5px;
+}
+
+.tab-item {
+    padding: 5px 15px;
+    cursor: pointer;
+    color: var(--dark-grey);
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+.tab-item.active {
+    font-weight: bold;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.task-count {
+    font-size: 0.9rem;
+    color: #6c757d;
+    font-weight: normal;
+    margin-left: 5px;
+}
+.task-group h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--dark-grey);
+    margin: 20px 0 10px;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    border: 1px solid var(--light-grey);
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+}
+
+.task-item:hover {
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.task-item input[type="checkbox"] {
+    margin-right: 15px;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.task-details {
+    flex-grow: 1;
+}
+
+.task-title {
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--text-color);
+}
+
+.task-meta {
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin-top: 3px;
+}
+
+.due-date {
+    font-weight: bold;
+    color: #dc3545;
+    margin-left: 5px; 
+}
+
+.due-date-today {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+
+.star-icon {
+    color: var(--light-grey);
+    font-size: 1.1rem;
+}
+
+.star-icon.starred {
+    color: var(--star-color);
+    font-weight: 900; 
+}
+.task-item.completed .task-title {
+    text-decoration: line-through;
+    color: #adb5bd;
+}
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4); 
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 10% auto; 
+    padding: 30px;
+    border: 1px solid #888;
+    width: 400px;
+    border-radius: 10px;
+    position: relative;
+    text-align: left; 
+}
+
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.modal-header {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.modal-content p {
+    color: #6c757d;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+}
+
+.modal-content label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.modal-content input[type="text"], .modal-content textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid var(--light-grey);
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.priority-options {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.priority-item {
+    flex-grow: 1;
+    text-align: center;
+    padding: 8px 10px;
+    border: 1px solid var(--light-grey);
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 0 5px;
+    transition: background-color 0.2s;
+    color: #6c757d;
+}
+
+.priority-item.active-priority {
+    background-color: #ffe6ac; 
+    border-color: #ffc107;
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.add-task-submit {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-right: 10px; 
+}
+
+.cancel-btn {
+    background-color: transparent;
+    color: var(--dark-grey);
+    border: 1px solid var(--light-grey);
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 500;
+}
